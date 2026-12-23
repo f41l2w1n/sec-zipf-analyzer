@@ -63,12 +63,17 @@ python3 scripts/scan_sp500.py --urls-only --output-dir sp500_output
 # 2. Full automated S&P 500 10-K Zipf scan (resumable if interrupted):
 python3 scripts/scan_sp500.py --output-dir sp500_output --resume
 
-# 3. Quick run on a subset or specific tickers:
+# 3. Full automated S&P 500 10-Q Zipf scan (or --urls-only for just the 10-Q XML links):
+python3 scripts/scan_sp500_10q.py --resume
+python3 scripts/scan_sp500_10q.py --urls-only
+
+# 4. Quick run on a subset or specific tickers:
 python3 scripts/scan_sp500.py --tickers NVDA,AMZN,GOOG,GOOGL,BRK.B,META,TSLA --output-dir sp500_sample
+python3 scripts/scan_sp500_10q.py --tickers AAPL,MSFT,NVDA,AMZN,JPM
 ```
 
 Outputs written to `--output-dir`:
-- `sp500_10k_urls.csv` & `sp500_10k_urls.txt` — resolved SEC XBRL XML URLs (`.txt` feeds directly into `sec-zipf batch --file`)
+- `sp500_10k_urls.csv` / `sp500_10k_urls.txt` (or `sp500_10q_urls.*` for 10-Q scans) — resolved SEC XBRL XML URLs (`.txt` feeds directly into `sec-zipf batch --file`)
 - `sp500_summary.md` & `sp500_summary.csv` — ranked results sorted by Anomaly Score descending
 - `sp500_results.json` — full structured data and resume checkpoint
 - `charts/` — SVG charts for flagged (`WARNING`/`ALERT`) filings (use `--charts all` for every company)

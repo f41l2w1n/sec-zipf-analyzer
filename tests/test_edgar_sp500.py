@@ -87,6 +87,12 @@ class TestEdgarAndSp500(unittest.TestCase):
             self.assertTrue((out / "sp500_summary.md").is_file())
             self.assertIn("aapl_htm.xml", (out / "sp500_10k_urls.txt").read_text(encoding="utf-8"))
 
+        with tempfile.TemporaryDirectory() as tmp10q:
+            out10q = Path(tmp10q)
+            _write_outputs(out10q, records, urls_only=True, form="10-Q")
+            self.assertTrue((out10q / "sp500_10q_urls.csv").is_file())
+            self.assertTrue((out10q / "sp500_10q_urls.txt").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

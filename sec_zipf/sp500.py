@@ -86,22 +86,25 @@ def _write_outputs(
     records: list[dict],
     *,
     urls_only: bool,
+    form: str = "10-K",
 ) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
+    form_upper = form.strip().upper()
+    form_slug = form_upper.lower().replace("-", "").replace("/", "")
 
     # 1. Full JSON checkpoint / results
     (output_dir / "sp500_results.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
 
     # 2. Resolved XML URLs manifest (CSV + plain text for `sec-zipf batch --file`)
     url_fields = ["symbol", "name", "sector", "cik", "form", "filing_date", "report_date", "xml_url", "error"]
-    with (output_dir / "sp500_10k_urls.csv").open("w", newline="", encoding="utf-8") as f:
+    with (output_dir / f"sp500_{form_slug}_urls.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=url_fields)
         writer.writeheader()
         for rec in records:
             writer.writerow({k: rec.get(k, "") for k in url_fields})
 
     urls_txt = [rec["xml_url"] for rec in records if rec.get("xml_url")]
-    (output_dir / "sp500_10k_urls.txt").write_text("\n".join(urls_txt) + ("\n" if urls_txt else ""), encoding="utf-8")
+    (output_dir / f"sp500_{form_slug}_urls.txt").write_text("\n".join(urls_txt) + ("\n" if urls_txt else ""), encoding="utf-8")
 
     if urls_only:
         return
@@ -143,7 +146,7 @@ def _write_outputs(
     normals = [r for r in analyzed if r["status"] == "NORMAL"]
 
     md = [
-        "# S&P 500 SEC 10-K Zipf's Law Scan Report",
+        f"# S&P 500 SEC {form_upper} Zipf's Law Scan Report",
         "",
         f"- **Total Processed:** {len(records)}",
         f"- **Analyzed:** {len(analyzed)} (`ALERT`: **{len(alerts)}**, `WARNING`: **{len(warnings)}**, `NORMAL`: **{len(normals)}**)",
@@ -320,7 +323,7 @@ def run_sp500_pipeline(
 
         # Checkpoint periodically (and on final item)
         if idx % 10 == 0 or idx == total:
-            _write_outputs(out_path, records, urls_only=urls_only)
+            _write_outputs(out_path, records, urls_only=urls_only, form=form)
 
-    _write_outputs(out_path, records, urls_only=urls_only)
+    _write_outputs(out_path, records, urls_only=urls_only, form=form)
     return records
