@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect width="960" height="440" fill="#0f172a" rx="12"/>
+<text x="28" y="36" fill="#f8fafc" font-size="18" font-weight="700">Johnson &amp; Johnson (10-K 2025-12-28)</text>
+<text x="28" y="56" fill="#94a3b8" font-size="12">N=2,586 facts | s=0.930 (ideal 1.000) | R²=0.991 | MAD=0.0087 | KS=0.0391 | Anomaly Score=15.1/100</text>
+<rect x="812" y="20" width="120" height="30" rx="15" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+<text x="872" y="40" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle">NORMAL</text>
+<rect x="28" y="76" width="444" height="336" rx="8" fill="#1e293b"/>
+<text x="44" y="100" fill="#f8fafc" font-size="13" font-weight="600">Leading-Digit Distribution vs Zipf's Law (s = 1)</text>
+<line x1="74" y1="362.0" x2="452" y2="362.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="66" y="366.0" fill="#94a3b8" font-size="10" text-anchor="end">0%</text>
+<line x1="74" y1="301.0" x2="452" y2="301.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="66" y="305.0" fill="#94a3b8" font-size="10" text-anchor="end">10%</text>
+<line x1="74" y1="240.0" x2="452" y2="240.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="66" y="244.0" fill="#94a3b8" font-size="10" text-anchor="end">20%</text>
+<line x1="74" y1="179.0" x2="452" y2="179.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="66" y="183.0" fill="#94a3b8" font-size="10" text-anchor="end">30%</text>
+<line x1="74" y1="118.0" x2="452" y2="118.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="66" y="122.0" fill="#94a3b8" font-size="10" text-anchor="end">40%</text>
+<rect x="83.2" y="170.2" width="23.5" height="191.8" fill="#f43f5e" rx="3" opacity="0.9"/>
+<text x="95.0" y="166.2" fill="#f8fafc" font-size="9" text-anchor="middle">31.4%</text>
+<text x="95.0" y="378" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">1</text>
+<rect x="125.2" y="250.0" width="23.5" height="112.0" fill="#38bdf8" rx="3" opacity="0.9"/>
+<text x="137.0" y="246.0" fill="#f8fafc" font-size="9" text-anchor="middle">18.4%</text>
+<text x="137.0" y="378" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">2</text>
+<rect x="167.2" y="289.1" width="23.5" height="72.9" fill="#38bdf8" rx="3" opacity="0.9"/>
+<text x="179.0" y="285.1" fill="#f8fafc" font-size="9" text-anchor="middle">11.9%</text>
+<text x="179.0" y="378" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">3</text>
+<rect x="209.2" y="302.8" width="23.5" height="59.2" fill="#38bdf8" rx="3" opacity="0.9"/>
+<text x="221.0" y="298.8" fill="#f8fafc" font-size="9" text-anchor="middle">9.7%</text>
+<text x="221.0" y="378" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">4</text>
+<rect x="251.2" y="313.9" width="23.5" height="48.1" fill="#38bdf8" rx="3" opacity="0.9"/>
+<text x="263.0" y="309.9" fill="#f8fafc" font-size="9" text-anchor="middle">7.9%</text>
+<text x="263.0" y="378" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">5</text>
+<rect x="293.2" y="325.2" width="23.5" height="36.8" fill="#38bdf8" rx="3" opacity="0.9"/>
+<text x="305.0" y="321.2" fill="#f8fafc" font-size="9" text-anchor="middle">6.0%</text>
+<text x="305.0" y="378" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">6</text>
+<rect x="335.2" y="324.7" width="23.5" height="37.3" fill="#38bdf8" rx="3" opacity="0.9"/>
+<text x="347.0" y="320.7" fill="#f8fafc" font-size="9" text-anchor="middle">6.1%</text>
+<text x="347.0" y="378" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">7</text>
+<rect x="377.2" y="335.1" width="23.5" height="26.9" fill="#38bdf8" rx="3" opacity="0.9"/>
+<text x="389.0" y="331.1" fill="#f8fafc" font-size="9" text-anchor="middle">4.4%</text>
+<text x="389.0" y="378" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">8</text>
+<rect x="419.2" y="337.0" width="23.5" height="25.0" fill="#38bdf8" rx="3" opacity="0.9"/>
+<text x="431.0" y="333.0" fill="#f8fafc" font-size="9" text-anchor="middle">4.1%</text>
+<text x="431.0" y="378" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">9</text>
+<polyline points="95.0,146.4 137.0,254.2 179.0,290.1 221.0,308.1 263.0,318.9 305.0,326.1 347.0,331.2 389.0,335.0 431.0,338.0" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+<circle cx="95.0" cy="146.4" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.5"/>
+<circle cx="137.0" cy="254.2" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.5"/>
+<circle cx="179.0" cy="290.1" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.5"/>
+<circle cx="221.0" cy="308.1" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.5"/>
+<circle cx="263.0" cy="318.9" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.5"/>
+<circle cx="305.0" cy="326.1" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.5"/>
+<circle cx="347.0" cy="331.2" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.5"/>
+<circle cx="389.0" cy="335.0" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.5"/>
+<circle cx="431.0" cy="338.0" r="4" fill="#fbbf24" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="74" y="387" width="10" height="10" rx="2" fill="#38bdf8"/>
+<text x="89" y="396" fill="#94a3b8" font-size="10">Observed</text>
+<rect x="156" y="387" width="10" height="10" rx="2" fill="#f43f5e"/>
+<text x="171" y="396" fill="#94a3b8" font-size="10">Flagged (|z|≥3)</text>
+<line x1="264" y1="392" x2="280" y2="392" stroke="#fbbf24" stroke-width="2.5"/>
+<text x="286" y="396" fill="#94a3b8" font-size="10">Zipf's Law (1/d)</text>
+<rect x="488" y="76" width="444" height="336" rx="8" fill="#1e293b"/>
+<text x="504" y="100" fill="#f8fafc" font-size="13" font-weight="600">Log-Log Rank-Frequency Plot (Slope = -s)</text>
+<line x1="542.0" y1="118" x2="542.0" y2="362" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="542.0" y="378" fill="#94a3b8" font-size="10" text-anchor="middle">r=1</text>
+<line x1="655.9" y1="118" x2="655.9" y2="362" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="655.9" y="378" fill="#94a3b8" font-size="10" text-anchor="middle">r=2</text>
+<line x1="722.6" y1="118" x2="722.6" y2="362" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="722.6" y="378" fill="#94a3b8" font-size="10" text-anchor="middle">r=3</text>
+<line x1="806.5" y1="118" x2="806.5" y2="362" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="806.5" y="378" fill="#94a3b8" font-size="10" text-anchor="middle">r=5</text>
+<line x1="903.1" y1="118" x2="903.1" y2="362" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="903.1" y="378" fill="#94a3b8" font-size="10" text-anchor="middle">r=9</text>
+<line x1="542" y1="362.0" x2="912" y2="362.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="534" y="366.0" fill="#94a3b8" font-size="10" text-anchor="end">64</text>
+<line x1="542" y1="301.0" x2="912" y2="301.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="534" y="305.0" fill="#94a3b8" font-size="10" text-anchor="end">132</text>
+<line x1="542" y1="240.0" x2="912" y2="240.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="534" y="244.0" fill="#94a3b8" font-size="10" text-anchor="end">271</text>
+<line x1="542" y1="179.0" x2="912" y2="179.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="534" y="183.0" fill="#94a3b8" font-size="10" text-anchor="end">558</text>
+<line x1="542" y1="118.0" x2="912" y2="118.0" stroke="#334155" stroke-dasharray="3,3"/>
+<text x="534" y="122.0" fill="#94a3b8" font-size="10" text-anchor="end">1148</text>
+<line x1="542.0" y1="137.3" x2="903.1" y2="322.9" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,4"/>
+<line x1="542.0" y1="142.0" x2="903.1" y2="314.6" stroke="#34d399" stroke-width="2"/>
+<circle cx="542.0" cy="147.2" r="4.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="655.9" cy="192.6" r="4.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="722.6" cy="228.9" r="4.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="769.8" cy="246.5" r="4.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="806.5" cy="264.0" r="4.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="836.5" cy="285.6" r="4.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="861.8" cy="286.7" r="4.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="883.8" cy="313.2" r="4.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<circle cx="903.1" cy="319.3" r="4.5" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<line x1="542" y1="392" x2="560" y2="392" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="566" y="396" fill="#94a3b8" font-size="10">Ideal Zipf (s=1.00)</text>
+<line x1="690" y1="392" x2="708" y2="392" stroke="#34d399" stroke-width="2"/>
+<text x="714" y="396" fill="#94a3b8" font-size="10">OLS Fit (s=0.93, R²=0.99)</text>
+</svg>

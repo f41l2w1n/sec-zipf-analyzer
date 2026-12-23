@@ -1,0 +1,1471 @@
+[
+  {
+    "filing": {
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926_htm.xml",
+      "entity_name": "Apple Inc.",
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "form_type": "10-K",
+      "period_end_date": "2026-09-26",
+      "fiscal_year": "2026",
+      "fiscal_period": "FY",
+      "total_raw_numeric_elements": 1066,
+      "zero_values_excluded": 82,
+      "duplicates_excluded": 99,
+      "unit_counts": {
+        "usd": 784,
+        "number": 45,
+        "shares": 33,
+        "usdPerShare": 18,
+        "customer": 2,
+        "vendor": 2,
+        "subsidiary": 1
+      }
+    },
+    "zipf_analysis": {
+      "sample_size": 885,
+      "zipf_exponent": 0.9472,
+      "r_squared": 0.9826,
+      "mad": 0.01406,
+      "ks_statistic": 0.0336,
+      "total_variation_distance": 0.06329,
+      "jensen_shannon_divergence": 0.00439,
+      "chi_squared": 22.025,
+      "chi_squared_p_value": 0.004870204312497294,
+      "spearman_rho": 0.9205,
+      "anomaly_score": 19.23,
+      "alert_level": "NORMAL",
+      "alert_reasons": [],
+      "warnings": [],
+      "digit_stats": [
+        {
+          "digit": 1,
+          "count": 298,
+          "observed_pct": 33.67231638418079,
+          "expected_zipf_pct": 35.348576237901526,
+          "expected_count": 312.8348997054285,
+          "deviation_pct": -1.6762598537207352,
+          "z_score": -1.0431288800300753,
+          "flagged": false
+        },
+        {
+          "digit": 2,
+          "count": 173,
+          "observed_pct": 19.54802259887006,
+          "expected_zipf_pct": 17.674288118950763,
+          "expected_count": 156.41744985271424,
+          "deviation_pct": 1.8737344799192952,
+          "z_score": 1.461305340162795,
+          "flagged": false
+        },
+        {
+          "digit": 3,
+          "count": 92,
+          "observed_pct": 10.3954802259887,
+          "expected_zipf_pct": 11.782858745967175,
+          "expected_count": 104.27829990180949,
+          "deviation_pct": -1.3873785199784745,
+          "z_score": -1.2801615412625877,
+          "flagged": false
+        },
+        {
+          "digit": 4,
+          "count": 59,
+          "observed_pct": 6.666666666666667,
+          "expected_zipf_pct": 8.837144059475381,
+          "expected_count": 78.20872492635712,
+          "deviation_pct": -2.1704773928087144,
+          "z_score": -2.274898233866977,
+          "flagged": false
+        },
+        {
+          "digit": 5,
+          "count": 77,
+          "observed_pct": 8.700564971751412,
+          "expected_zipf_pct": 7.069715247580306,
+          "expected_count": 62.56697994108571,
+          "deviation_pct": 1.630849724171106,
+          "z_score": 1.8928054817241646,
+          "flagged": false
+        },
+        {
+          "digit": 6,
+          "count": 53,
+          "observed_pct": 5.988700564971752,
+          "expected_zipf_pct": 5.891429372983588,
+          "expected_count": 52.139149950904745,
+          "deviation_pct": 0.09727119198816442,
+          "z_score": 0.12289407548715786,
+          "flagged": false
+        },
+        {
+          "digit": 7,
+          "count": 35,
+          "observed_pct": 3.954802259887006,
+          "expected_zipf_pct": 5.049796605414503,
+          "expected_count": 44.690699957918355,
+          "deviation_pct": -1.0949943455274975,
+          "z_score": -1.487642644061541,
+          "flagged": false
+        },
+        {
+          "digit": 8,
+          "count": 53,
+          "observed_pct": 5.988700564971752,
+          "expected_zipf_pct": 4.418572029737691,
+          "expected_count": 39.10436246317856,
+          "deviation_pct": 1.570128535234061,
+          "z_score": 2.2728936484197675,
+          "flagged": false
+        },
+        {
+          "digit": 9,
+          "count": 45,
+          "observed_pct": 5.084745762711865,
+          "expected_zipf_pct": 3.9276195819890587,
+          "expected_count": 34.75943330060317,
+          "deviation_pct": 1.1571261807228062,
+          "z_score": 1.7721005940947825,
+          "flagged": false
+        }
+      ],
+      "two_digit_summary": {
+        "unique_tokens": 89,
+        "zipf_exponent": 0.8475810514230072,
+        "r_squared": 0.8497239607262594,
+        "ks_statistic": 0.233282844194152,
+        "top_tokens": [
+          [
+            15,
+            48
+          ],
+          [
+            11,
+            37
+          ],
+          [
+            13,
+            37
+          ],
+          [
+            12,
+            36
+          ],
+          [
+            20,
+            34
+          ],
+          [
+            14,
+            32
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            21,
+            24
+          ],
+          [
+            23,
+            21
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "filing": {
+      "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630_htm.xml",
+      "entity_name": "MICROSOFT CORPORATION",
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "form_type": "10-K",
+      "period_end_date": "2026-06-30",
+      "fiscal_year": "2026",
+      "fiscal_period": "FY",
+      "total_raw_numeric_elements": 1581,
+      "zero_values_excluded": 93,
+      "duplicates_excluded": 114,
+      "unit_counts": {
+        "U_USD": 1186,
+        "U_pure": 97,
+        "U_shares": 53,
+        "U_UnitedStatesOfAmericaDollarsShare": 36,
+        "U_EUR": 1,
+        "U_Segment": 1
+      }
+    },
+    "zipf_analysis": {
+      "sample_size": 1374,
+      "zipf_exponent": 0.9399,
+      "r_squared": 0.9744,
+      "mad": 0.01444,
+      "ks_statistic": 0.05581,
+      "total_variation_distance": 0.06499,
+      "jensen_shannon_divergence": 0.00364,
+      "chi_squared": 27.517,
+      "chi_squared_p_value": 0.000575364776093905,
+      "spearman_rho": 0.9833,
+      "anomaly_score": 22.07,
+      "alert_level": "NORMAL",
+      "alert_reasons": [],
+      "warnings": [
+        "Anomalous individual digit frequencies: digit 1 (29.8% vs 35.3%, z=-4.33)"
+      ],
+      "digit_stats": [
+        {
+          "digit": 1,
+          "count": 409,
+          "observed_pct": 29.767103347889375,
+          "expected_zipf_pct": 35.348576237901526,
+          "expected_count": 485.68943750876696,
+          "deviation_pct": -5.581472890012151,
+          "z_score": -4.327799937237898,
+          "flagged": true
+        },
+        {
+          "digit": 2,
+          "count": 282,
+          "observed_pct": 20.52401746724891,
+          "expected_zipf_pct": 17.674288118950763,
+          "expected_count": 242.84471875438348,
+          "deviation_pct": 2.8497293482981467,
+          "z_score": 2.7692251602586917,
+          "flagged": false
+        },
+        {
+          "digit": 3,
+          "count": 160,
+          "observed_pct": 11.644832605531295,
+          "expected_zipf_pct": 11.782858745967175,
+          "expected_count": 161.89647916958899,
+          "deviation_pct": -0.13802614043587902,
+          "z_score": -0.15869121484368617,
+          "flagged": false
+        },
+        {
+          "digit": 4,
+          "count": 130,
+          "observed_pct": 9.461426491994178,
+          "expected_zipf_pct": 8.837144059475381,
+          "expected_count": 121.42235937719174,
+          "deviation_pct": 0.6242824325187968,
+          "z_score": 0.8152851872729305,
+          "flagged": false
+        },
+        {
+          "digit": 5,
+          "count": 105,
+          "observed_pct": 7.641921397379912,
+          "expected_zipf_pct": 7.069715247580306,
+          "expected_count": 97.13788750175341,
+          "deviation_pct": 0.5722061497996062,
+          "z_score": 0.8274967421429031,
+          "flagged": false
+        },
+        {
+          "digit": 6,
+          "count": 92,
+          "observed_pct": 6.695778748180495,
+          "expected_zipf_pct": 5.891429372983588,
+          "expected_count": 80.94823958479449,
+          "deviation_pct": 0.8043493751969076,
+          "z_score": 1.2662316617856009,
+          "flagged": false
+        },
+        {
+          "digit": 7,
+          "count": 85,
+          "observed_pct": 6.1863173216885015,
+          "expected_zipf_pct": 5.049796605414503,
+          "expected_count": 69.38420535839528,
+          "deviation_pct": 1.1365207162739976,
+          "z_score": 1.923914775567538,
+          "flagged": false
+        },
+        {
+          "digit": 8,
+          "count": 50,
+          "observed_pct": 3.6390101892285296,
+          "expected_zipf_pct": 4.418572029737691,
+          "expected_count": 60.71117968859587,
+          "deviation_pct": -0.779561840509161,
+          "z_score": -1.406100011685578,
+          "flagged": false
+        },
+        {
+          "digit": 9,
+          "count": 61,
+          "observed_pct": 4.439592430858806,
+          "expected_zipf_pct": 3.9276195819890587,
+          "expected_count": 53.96549305652967,
+          "deviation_pct": 0.5119728488697475,
+          "z_score": 0.9769589418285369,
+          "flagged": false
+        }
+      ],
+      "two_digit_summary": {
+        "unique_tokens": 89,
+        "zipf_exponent": 0.842535454107928,
+        "r_squared": 0.7433001332844458,
+        "ks_statistic": 0.27639986738517097,
+        "top_tokens": [
+          [
+            12,
+            62
+          ],
+          [
+            11,
+            55
+          ],
+          [
+            14,
+            44
+          ],
+          [
+            17,
+            42
+          ],
+          [
+            10,
+            41
+          ],
+          [
+            25,
+            40
+          ],
+          [
+            15,
+            39
+          ],
+          [
+            13,
+            35
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            22,
+            32
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "filing": {
+      "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131_htm.xml",
+      "entity_name": "Walmart Inc.",
+      "ticker": "WMT",
+      "cik": "0000104169",
+      "form_type": "10-K",
+      "period_end_date": "2026-01-31",
+      "fiscal_year": "2026",
+      "fiscal_period": "FY",
+      "total_raw_numeric_elements": 1196,
+      "zero_values_excluded": 24,
+      "duplicates_excluded": 104,
+      "unit_counts": {
+        "usd": 899,
+        "number": 85,
+        "shares": 43,
+        "usdPerShare": 28,
+        "case": 2,
+        "phase": 2,
+        "segment": 1,
+        "jpy": 1,
+        "state": 1,
+        "territory": 1,
+        "classaction": 1,
+        "pharmacist": 1,
+        "employee": 1,
+        "suppliercontribution": 1,
+        "mxn": 1
+      }
+    },
+    "zipf_analysis": {
+      "sample_size": 1068,
+      "zipf_exponent": 0.7249,
+      "r_squared": 0.9724,
+      "mad": 0.02204,
+      "ks_statistic": 0.09693,
+      "total_variation_distance": 0.09916,
+      "jensen_shannon_divergence": 0.01034,
+      "chi_squared": 61.791,
+      "chi_squared_p_value": 2.0726303991781634e-10,
+      "spearman_rho": 0.9833,
+      "anomaly_score": 41.59,
+      "alert_level": "NORMAL",
+      "alert_reasons": [],
+      "warnings": [
+        "Anomalous individual digit frequencies: digit 1 (25.7% vs 35.3%, z=-6.63)"
+      ],
+      "digit_stats": [
+        {
+          "digit": 1,
+          "count": 274,
+          "observed_pct": 25.65543071161049,
+          "expected_zipf_pct": 35.348576237901526,
+          "expected_count": 377.5227942207883,
+          "deviation_pct": -9.693145526291037,
+          "z_score": -6.6263649260103055,
+          "flagged": true
+        },
+        {
+          "digit": 2,
+          "count": 206,
+          "observed_pct": 19.288389513108616,
+          "expected_zipf_pct": 17.674288118950763,
+          "expected_count": 188.76139711039414,
+          "deviation_pct": 1.614101394157852,
+          "z_score": 1.3828584454237314,
+          "flagged": false
+        },
+        {
+          "digit": 3,
+          "count": 129,
+          "observed_pct": 12.07865168539326,
+          "expected_zipf_pct": 11.782858745967175,
+          "expected_count": 125.84093140692943,
+          "deviation_pct": 0.2957929394260844,
+          "z_score": 0.2998275968420349,
+          "flagged": false
+        },
+        {
+          "digit": 4,
+          "count": 92,
+          "observed_pct": 8.614232209737828,
+          "expected_zipf_pct": 8.837144059475381,
+          "expected_count": 94.38069855519707,
+          "deviation_pct": -0.22291184973755318,
+          "z_score": -0.25665743728527973,
+          "flagged": false
+        },
+        {
+          "digit": 5,
+          "count": 82,
+          "observed_pct": 7.677902621722846,
+          "expected_zipf_pct": 7.069715247580306,
+          "expected_count": 75.50455884415767,
+          "deviation_pct": 0.6081873741425394,
+          "z_score": 0.7754314864025452,
+          "flagged": false
+        },
+        {
+          "digit": 6,
+          "count": 88,
+          "observed_pct": 8.239700374531834,
+          "expected_zipf_pct": 5.891429372983588,
+          "expected_count": 62.920465703464714,
+          "deviation_pct": 2.3482710015482473,
+          "z_score": 3.2591842656653887,
+          "flagged": false
+        },
+        {
+          "digit": 7,
+          "count": 71,
+          "observed_pct": 6.647940074906367,
+          "expected_zipf_pct": 5.049796605414503,
+          "expected_count": 53.931827745826894,
+          "deviation_pct": 1.5981434694918633,
+          "z_score": 2.3851544016508055,
+          "flagged": false
+        },
+        {
+          "digit": 8,
+          "count": 70,
+          "observed_pct": 6.5543071161048685,
+          "expected_zipf_pct": 4.418572029737691,
+          "expected_count": 47.190349277598536,
+          "deviation_pct": 2.135735086367178,
+          "z_score": 3.3962940319127313,
+          "flagged": false
+        },
+        {
+          "digit": 9,
+          "count": 56,
+          "observed_pct": 5.2434456928838955,
+          "expected_zipf_pct": 3.9276195819890587,
+          "expected_count": 41.946977135643145,
+          "deviation_pct": 1.3158261108948368,
+          "z_score": 2.2137070208712086,
+          "flagged": false
+        }
+      ],
+      "two_digit_summary": {
+        "unique_tokens": 90,
+        "zipf_exponent": 0.7048269194157775,
+        "r_squared": 0.8080188782980268,
+        "ks_statistic": 0.2969129415342192,
+        "top_tokens": [
+          [
+            11,
+            38
+          ],
+          [
+            10,
+            36
+          ],
+          [
+            14,
+            33
+          ],
+          [
+            13,
+            31
+          ],
+          [
+            12,
+            31
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            80,
+            25
+          ],
+          [
+            20,
+            25
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "filing": {
+      "source": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231_htm.xml",
+      "entity_name": "JPMorgan Chase & Co",
+      "ticker": "JPM",
+      "cik": "0000019617",
+      "form_type": "10-K",
+      "period_end_date": "2025-12-31",
+      "fiscal_year": "2025",
+      "fiscal_period": "FY",
+      "total_raw_numeric_elements": 7959,
+      "zero_values_excluded": 745,
+      "duplicates_excluded": 504,
+      "unit_counts": {
+        "usd": 5957,
+        "number": 577,
+        "shares": 82,
+        "usdPerShare": 81,
+        "usdPerBbl": 3,
+        "usdPerMMBTU": 3,
+        "loan_payment": 2,
+        "loan_segment": 1,
+        "subsidiary": 1,
+        "fund": 1,
+        "segment": 1,
+        "agreement": 1
+      }
+    },
+    "zipf_analysis": {
+      "sample_size": 6710,
+      "zipf_exponent": 0.8665,
+      "r_squared": 0.9937,
+      "mad": 0.01045,
+      "ks_statistic": 0.04701,
+      "total_variation_distance": 0.04701,
+      "jensen_shannon_divergence": 0.00251,
+      "chi_squared": 96.891,
+      "chi_squared_p_value": 1.8414516926075126e-17,
+      "spearman_rho": 0.9833,
+      "anomaly_score": 19.68,
+      "alert_level": "NORMAL",
+      "alert_reasons": [],
+      "warnings": [
+        "Anomalous individual digit frequencies: digit 1 (30.9% vs 35.3%, z=-7.56)"
+      ],
+      "digit_stats": [
+        {
+          "digit": 1,
+          "count": 2076,
+          "observed_pct": 30.938897168405365,
+          "expected_zipf_pct": 35.348576237901526,
+          "expected_count": 2371.8894655631925,
+          "deviation_pct": -4.409679069496159,
+          "z_score": -7.556022345496978,
+          "flagged": true
+        },
+        {
+          "digit": 2,
+          "count": 1183,
+          "observed_pct": 17.630402384500744,
+          "expected_zipf_pct": 17.674288118950763,
+          "expected_count": 1185.9447327815963,
+          "deviation_pct": -0.043885734450016534,
+          "z_score": -0.0942423090636261,
+          "flagged": false
+        },
+        {
+          "digit": 3,
+          "count": 774,
+          "observed_pct": 11.535022354694485,
+          "expected_zipf_pct": 11.782858745967175,
+          "expected_count": 790.6298218543974,
+          "deviation_pct": -0.24783639127268914,
+          "z_score": -0.6296866865674464,
+          "flagged": false
+        },
+        {
+          "digit": 4,
+          "count": 628,
+          "observed_pct": 9.359165424739196,
+          "expected_zipf_pct": 8.837144059475381,
+          "expected_count": 592.9723663907981,
+          "deviation_pct": 0.5220213652638139,
+          "z_score": 1.506553676905386,
+          "flagged": false
+        },
+        {
+          "digit": 5,
+          "count": 556,
+          "observed_pct": 8.286140089418778,
+          "expected_zipf_pct": 7.069715247580306,
+          "expected_count": 474.37789311263856,
+          "deviation_pct": 1.2164248418384718,
+          "z_score": 3.887469064106655,
+          "flagged": false
+        },
+        {
+          "digit": 6,
+          "count": 480,
+          "observed_pct": 7.153502235469449,
+          "expected_zipf_pct": 5.891429372983588,
+          "expected_count": 395.3149109271987,
+          "deviation_pct": 1.2620728624858615,
+          "z_score": 4.39056854964186,
+          "flagged": false
+        },
+        {
+          "digit": 7,
+          "count": 359,
+          "observed_pct": 5.350223546944859,
+          "expected_zipf_pct": 5.049796605414503,
+          "expected_count": 338.84135222331315,
+          "deviation_pct": 0.3004269415303552,
+          "z_score": 1.123867840059115,
+          "flagged": false
+        },
+        {
+          "digit": 8,
+          "count": 312,
+          "observed_pct": 4.649776453055142,
+          "expected_zipf_pct": 4.418572029737691,
+          "expected_count": 296.48618319539906,
+          "deviation_pct": 0.23120442331745136,
+          "z_score": 0.9215728503022453,
+          "flagged": false
+        },
+        {
+          "digit": 9,
+          "count": 342,
+          "observed_pct": 5.096870342771982,
+          "expected_zipf_pct": 3.9276195819890587,
+          "expected_count": 263.54327395146584,
+          "deviation_pct": 1.1692507607829237,
+          "z_score": 4.930658648396725,
+          "flagged": false
+        }
+      ],
+      "two_digit_summary": {
+        "unique_tokens": 90,
+        "zipf_exponent": 0.6961021481812187,
+        "r_squared": 0.9153691544533996,
+        "ks_statistic": 0.2745283228815874,
+        "top_tokens": [
+          [
+            10,
+            289
+          ],
+          [
+            11,
+            244
+          ],
+          [
+            12,
+            235
+          ],
+          [
+            13,
+            235
+          ],
+          [
+            20,
+            200
+          ],
+          [
+            14,
+            194
+          ],
+          [
+            16,
+            184
+          ],
+          [
+            15,
+            177
+          ],
+          [
+            17,
+            168
+          ],
+          [
+            18,
+            166
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "filing": {
+      "source": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231_htm.xml",
+      "entity_name": "Exxon Mobil Corporation",
+      "ticker": "XOM",
+      "cik": "0000034088",
+      "form_type": "10-K",
+      "period_end_date": "2025-12-31",
+      "fiscal_year": "2025",
+      "fiscal_period": "FY",
+      "total_raw_numeric_elements": 2482,
+      "zero_values_excluded": 44,
+      "duplicates_excluded": 169,
+      "unit_counts": {
+        "usd": 2057,
+        "number": 134,
+        "shares": 43,
+        "usdPerShare": 17,
+        "project": 10,
+        "bbl": 4,
+        "mmbtu": 2,
+        "segment": 1,
+        "installment": 1
+      }
+    },
+    "zipf_analysis": {
+      "sample_size": 2269,
+      "zipf_exponent": 0.9297,
+      "r_squared": 0.9809,
+      "mad": 0.0125,
+      "ks_statistic": 0.05425,
+      "total_variation_distance": 0.05627,
+      "jensen_shannon_divergence": 0.00268,
+      "chi_squared": 34.905,
+      "chi_squared_p_value": 2.7827847265485693e-05,
+      "spearman_rho": 0.9833,
+      "anomaly_score": 20.49,
+      "alert_level": "NORMAL",
+      "alert_reasons": [],
+      "warnings": [
+        "Anomalous individual digit frequencies: digit 1 (31.6% vs 35.3%, z=-3.78)"
+      ],
+      "digit_stats": [
+        {
+          "digit": 1,
+          "count": 716,
+          "observed_pct": 31.555751432349055,
+          "expected_zipf_pct": 35.348576237901526,
+          "expected_count": 802.0591948379856,
+          "deviation_pct": -3.7928248055524696,
+          "z_score": -3.779244771082593,
+          "flagged": true
+        },
+        {
+          "digit": 2,
+          "count": 364,
+          "observed_pct": 16.042309387395328,
+          "expected_zipf_pct": 17.674288118950763,
+          "expected_count": 401.0295974189928,
+          "deviation_pct": -1.6319787315554335,
+          "z_score": -2.0379476786672894,
+          "flagged": false
+        },
+        {
+          "digit": 3,
+          "count": 324,
+          "observed_pct": 14.279418245923313,
+          "expected_zipf_pct": 11.782858745967175,
+          "expected_count": 267.3530649459952,
+          "deviation_pct": 2.49655949995614,
+          "z_score": 3.6885641694312907,
+          "flagged": false
+        },
+        {
+          "digit": 4,
+          "count": 239,
+          "observed_pct": 10.533274570295283,
+          "expected_zipf_pct": 8.837144059475381,
+          "expected_count": 200.5147987094964,
+          "deviation_pct": 1.696130510819903,
+          "z_score": 2.8465026074348154,
+          "flagged": false
+        },
+        {
+          "digit": 5,
+          "count": 169,
+          "observed_pct": 7.448215072719259,
+          "expected_zipf_pct": 7.069715247580306,
+          "expected_count": 160.41183896759716,
+          "deviation_pct": 0.3784998251389532,
+          "z_score": 0.70340157485092,
+          "flagged": false
+        },
+        {
+          "digit": 6,
+          "count": 139,
+          "observed_pct": 6.1260467166152495,
+          "expected_zipf_pct": 5.891429372983588,
+          "expected_count": 133.6765324729976,
+          "deviation_pct": 0.23461734363166217,
+          "z_score": 0.4746269941685821,
+          "flagged": false
+        },
+        {
+          "digit": 7,
+          "count": 110,
+          "observed_pct": 4.847950639048039,
+          "expected_zipf_pct": 5.049796605414503,
+          "expected_count": 114.57988497685508,
+          "deviation_pct": -0.20184596636646443,
+          "z_score": -0.4390888714807314,
+          "flagged": false
+        },
+        {
+          "digit": 8,
+          "count": 113,
+          "observed_pct": 4.9801674746584395,
+          "expected_zipf_pct": 4.418572029737691,
+          "expected_count": 100.2573993547482,
+          "deviation_pct": 0.561595444920749,
+          "z_score": 1.301706572698704,
+          "flagged": false
+        },
+        {
+          "digit": 9,
+          "count": 95,
+          "observed_pct": 4.1868664609960335,
+          "expected_zipf_pct": 3.9276195819890587,
+          "expected_count": 89.11768831533173,
+          "deviation_pct": 0.25924687900697463,
+          "z_score": 0.6357213553555513,
+          "flagged": false
+        }
+      ],
+      "two_digit_summary": {
+        "unique_tokens": 90,
+        "zipf_exponent": 0.7716476668873289,
+        "r_squared": 0.8558413320192254,
+        "ks_statistic": 0.2646642113123844,
+        "top_tokens": [
+          [
+            11,
+            102
+          ],
+          [
+            10,
+            98
+          ],
+          [
+            20,
+            77
+          ],
+          [
+            12,
+            76
+          ],
+          [
+            14,
+            72
+          ],
+          [
+            13,
+            70
+          ],
+          [
+            15,
+            62
+          ],
+          [
+            18,
+            60
+          ],
+          [
+            17,
+            58
+          ],
+          [
+            30,
+            54
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "filing": {
+      "source": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228_htm.xml",
+      "entity_name": "Johnson & Johnson",
+      "ticker": "JNJ",
+      "cik": "0000200406",
+      "form_type": "10-K",
+      "period_end_date": "2025-12-28",
+      "fiscal_year": "2025",
+      "fiscal_period": "FY",
+      "total_raw_numeric_elements": 2960,
+      "zero_values_excluded": 229,
+      "duplicates_excluded": 145,
+      "unit_counts": {
+        "usd": 1935,
+        "number": 486,
+        "shares": 73,
+        "usdPerShare": 61,
+        "eur": 12,
+        "claimant": 9,
+        "cases": 5,
+        "employee": 1,
+        "segment": 1,
+        "stockbasedcompensationplans": 1,
+        "segment2": 1,
+        "intangibleasset": 1
+      }
+    },
+    "zipf_analysis": {
+      "sample_size": 2586,
+      "zipf_exponent": 0.9301,
+      "r_squared": 0.9907,
+      "mad": 0.00871,
+      "ks_statistic": 0.0391,
+      "total_variation_distance": 0.0392,
+      "jensen_shannon_divergence": 0.00157,
+      "chi_squared": 22.648,
+      "chi_squared_p_value": 0.0038470367683219636,
+      "spearman_rho": 0.9833,
+      "anomaly_score": 15.1,
+      "alert_level": "NORMAL",
+      "alert_reasons": [],
+      "warnings": [
+        "Anomalous individual digit frequencies: digit 1 (31.4% vs 35.3%, z=-4.16)"
+      ],
+      "digit_stats": [
+        {
+          "digit": 1,
+          "count": 813,
+          "observed_pct": 31.438515081206496,
+          "expected_zipf_pct": 35.348576237901526,
+          "expected_count": 914.1141815121334,
+          "deviation_pct": -3.9100611566950274,
+          "z_score": -4.159324466207256,
+          "flagged": true
+        },
+        {
+          "digit": 2,
+          "count": 475,
+          "observed_pct": 18.368136117556073,
+          "expected_zipf_pct": 17.674288118950763,
+          "expected_count": 457.0570907560667,
+          "deviation_pct": 0.6938479986053098,
+          "z_score": 0.9249960700223399,
+          "flagged": false
+        },
+        {
+          "digit": 3,
+          "count": 309,
+          "observed_pct": 11.948955916473318,
+          "expected_zipf_pct": 11.782858745967175,
+          "expected_count": 304.7047271707111,
+          "deviation_pct": 0.1660971705061437,
+          "z_score": 0.2619839397445745,
+          "flagged": false
+        },
+        {
+          "digit": 4,
+          "count": 251,
+          "observed_pct": 9.706109822119103,
+          "expected_zipf_pct": 8.837144059475381,
+          "expected_count": 228.52854537803336,
+          "deviation_pct": 0.868965762643721,
+          "z_score": 1.5568687352402193,
+          "flagged": false
+        },
+        {
+          "digit": 5,
+          "count": 204,
+          "observed_pct": 7.888631090487238,
+          "expected_zipf_pct": 7.069715247580306,
+          "expected_count": 182.8228363024267,
+          "deviation_pct": 0.8189158429069323,
+          "z_score": 1.624702836171022,
+          "flagged": false
+        },
+        {
+          "digit": 6,
+          "count": 156,
+          "observed_pct": 6.0324825986078885,
+          "expected_zipf_pct": 5.891429372983588,
+          "expected_count": 152.35236358535556,
+          "deviation_pct": 0.1410532256243012,
+          "z_score": 0.30462977938291336,
+          "flagged": false
+        },
+        {
+          "digit": 7,
+          "count": 158,
+          "observed_pct": 6.109822119102862,
+          "expected_zipf_pct": 5.049796605414503,
+          "expected_count": 130.58774021601906,
+          "deviation_pct": 1.0600255136883583,
+          "z_score": 2.461759859382434,
+          "flagged": false
+        },
+        {
+          "digit": 8,
+          "count": 114,
+          "observed_pct": 4.408352668213457,
+          "expected_zipf_pct": 4.418572029737691,
+          "expected_count": 114.26427268901668,
+          "deviation_pct": -0.010219361524233667,
+          "z_score": -0.025287756250545284,
+          "flagged": false
+        },
+        {
+          "digit": 9,
+          "count": 106,
+          "observed_pct": 4.098994586233565,
+          "expected_zipf_pct": 3.9276195819890587,
+          "expected_count": 101.56824239023706,
+          "deviation_pct": 0.17137500424450683,
+          "z_score": 0.44863975497781267,
+          "flagged": false
+        }
+      ],
+      "two_digit_summary": {
+        "unique_tokens": 90,
+        "zipf_exponent": 0.7827520350777961,
+        "r_squared": 0.8827444867059082,
+        "ks_statistic": 0.2502860138992533,
+        "top_tokens": [
+          [
+            12,
+            121
+          ],
+          [
+            11,
+            114
+          ],
+          [
+            20,
+            107
+          ],
+          [
+            10,
+            98
+          ],
+          [
+            15,
+            87
+          ],
+          [
+            14,
+            73
+          ],
+          [
+            16,
+            72
+          ],
+          [
+            17,
+            66
+          ],
+          [
+            30,
+            66
+          ],
+          [
+            13,
+            66
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "filing": {
+      "source": "synthetic",
+      "entity_name": "Synthetic Uniform Random (Fraud Control)",
+      "ticker": "SYNTH-UNIF",
+      "cik": "",
+      "form_type": "SYNTHETIC",
+      "period_end_date": "N/A",
+      "fiscal_year": "",
+      "fiscal_period": "",
+      "total_raw_numeric_elements": 0,
+      "zero_values_excluded": 0,
+      "duplicates_excluded": 0,
+      "unit_counts": {}
+    },
+    "zipf_analysis": {
+      "sample_size": 1200,
+      "zipf_exponent": 0.1084,
+      "r_squared": 0.6456,
+      "mad": 0.07061,
+      "ks_statistic": 0.31773,
+      "total_variation_distance": 0.31773,
+      "jensen_shannon_divergence": 0.09658,
+      "chi_squared": 681.943,
+      "chi_squared_p_value": 5.5185233112280635e-142,
+      "spearman_rho": 0.0167,
+      "anomaly_score": 100.0,
+      "alert_level": "ALERT",
+      "alert_reasons": [
+        "MAD=0.0706 exceeds alert threshold (0.0450)",
+        "KS distance=0.3177 exceeds alert threshold (0.1800)",
+        "Zipf exponent s=0.108 outside alert range [0.50, 1.55]",
+        "Log-log R\u00b2=0.646 below alert threshold (0.80)",
+        "Rank order breakdown: Spearman \u03c1=0.017 below alert threshold (0.55)"
+      ],
+      "warnings": [
+        "Anomalous individual digit frequencies: digit 1 (11.1% vs 35.3%, z=-17.58), digit 2 (10.2% vs 17.7%, z=-6.82), digit 5 (12.1% vs 7.1%, z=+6.78), digit 6 (11.7% vs 5.9%, z=+8.50), digit 7 (9.9% vs 5.0%, z=+7.70), digit 8 (9.3% vs 4.4%, z=+8.28), digit 9 (12.0% vs 3.9%, z=+14.40)"
+      ],
+      "digit_stats": [
+        {
+          "digit": 1,
+          "count": 133,
+          "observed_pct": 11.083333333333334,
+          "expected_zipf_pct": 35.348576237901526,
+          "expected_count": 424.1829148548183,
+          "deviation_pct": -24.26524290456819,
+          "z_score": -17.583294755802044,
+          "flagged": true
+        },
+        {
+          "digit": 2,
+          "count": 122,
+          "observed_pct": 10.166666666666666,
+          "expected_zipf_pct": 17.674288118950763,
+          "expected_count": 212.09145742740915,
+          "deviation_pct": -7.507621452284095,
+          "z_score": -6.817957300737317,
+          "flagged": true
+        },
+        {
+          "digit": 3,
+          "count": 143,
+          "observed_pct": 11.916666666666668,
+          "expected_zipf_pct": 11.782858745967175,
+          "expected_count": 141.3943049516061,
+          "deviation_pct": 0.1338079206994927,
+          "z_score": 0.14377077684714165,
+          "flagged": false
+        },
+        {
+          "digit": 4,
+          "count": 142,
+          "observed_pct": 11.833333333333334,
+          "expected_zipf_pct": 8.837144059475381,
+          "expected_count": 106.04572871370458,
+          "deviation_pct": 2.996189273857952,
+          "z_score": 3.6567472163807655,
+          "flagged": false
+        },
+        {
+          "digit": 5,
+          "count": 145,
+          "observed_pct": 12.083333333333334,
+          "expected_zipf_pct": 7.069715247580306,
+          "expected_count": 84.83658297096368,
+          "deviation_pct": 5.013618085753027,
+          "z_score": 6.775826492343028,
+          "flagged": true
+        },
+        {
+          "digit": 6,
+          "count": 140,
+          "observed_pct": 11.666666666666666,
+          "expected_zipf_pct": 5.891429372983588,
+          "expected_count": 70.69715247580305,
+          "deviation_pct": 5.775237293683079,
+          "z_score": 8.496411339352157,
+          "flagged": true
+        },
+        {
+          "digit": 7,
+          "count": 119,
+          "observed_pct": 9.916666666666666,
+          "expected_zipf_pct": 5.049796605414503,
+          "expected_count": 60.59755926497404,
+          "deviation_pct": 4.866870061252163,
+          "z_score": 7.699375160800984,
+          "flagged": true
+        },
+        {
+          "digit": 8,
+          "count": 112,
+          "observed_pct": 9.333333333333334,
+          "expected_zipf_pct": 4.418572029737691,
+          "expected_count": 53.02286435685229,
+          "deviation_pct": 4.914761303595643,
+          "z_score": 8.284481384774399,
+          "flagged": true
+        },
+        {
+          "digit": 9,
+          "count": 144,
+          "observed_pct": 12.0,
+          "expected_zipf_pct": 3.9276195819890587,
+          "expected_count": 47.1314349838687,
+          "deviation_pct": 8.07238041801094,
+          "z_score": 14.39554989675579,
+          "flagged": true
+        }
+      ],
+      "two_digit_summary": {
+        "unique_tokens": 90,
+        "zipf_exponent": 0.269080969299246,
+        "r_squared": 0.7538354530436034,
+        "ks_statistic": 0.4173606321083776,
+        "top_tokens": [
+          [
+            52,
+            22
+          ],
+          [
+            12,
+            21
+          ],
+          [
+            42,
+            21
+          ],
+          [
+            35,
+            21
+          ],
+          [
+            92,
+            20
+          ],
+          [
+            22,
+            19
+          ],
+          [
+            56,
+            19
+          ],
+          [
+            51,
+            18
+          ],
+          [
+            26,
+            18
+          ],
+          [
+            32,
+            18
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "filing": {
+      "source": "synthetic",
+      "entity_name": "Synthetic Threshold-Padded ($450k-$550k Control)",
+      "ticker": "SYNTH-PAD",
+      "cik": "",
+      "form_type": "SYNTHETIC",
+      "period_end_date": "N/A",
+      "fiscal_year": "",
+      "fiscal_period": "",
+      "total_raw_numeric_elements": 0,
+      "zero_values_excluded": 0,
+      "duplicates_excluded": 0,
+      "unit_counts": {}
+    },
+    "zipf_analysis": {
+      "sample_size": 1200,
+      "zipf_exponent": 3.1862,
+      "r_squared": 0.7744,
+      "mad": 0.18169,
+      "ks_statistic": 0.63389,
+      "total_variation_distance": 0.8176,
+      "jensen_shannon_divergence": 0.61737,
+      "chi_squared": 6160.733,
+      "chi_squared_p_value": 0.0,
+      "spearman_rho": 0.1826,
+      "anomaly_score": 100.0,
+      "alert_level": "ALERT",
+      "alert_reasons": [
+        "MAD=0.1817 exceeds alert threshold (0.0450)",
+        "KS distance=0.6339 exceeds alert threshold (0.1800)",
+        "Zipf exponent s=3.186 outside alert range [0.50, 1.55]",
+        "Log-log R\u00b2=0.774 below alert threshold (0.80)",
+        "Rank order breakdown: Spearman \u03c1=0.183 below alert threshold (0.55)"
+      ],
+      "warnings": [
+        "Anomalous individual digit frequencies: digit 1 (0.0% vs 35.3%, z=-25.61), digit 2 (0.0% vs 17.7%, z=-16.05), digit 3 (1.4% vs 11.8%, z=-11.14), digit 4 (47.0% vs 8.8%, z=+46.58), digit 5 (50.7% vs 7.1%, z=+58.92), digit 6 (0.9% vs 5.9%, z=-7.32), digit 7 (0.0% vs 5.0%, z=-7.99), digit 8 (0.0% vs 4.4%, z=-7.45), digit 9 (0.0% vs 3.9%, z=-7.00)"
+      ],
+      "digit_stats": [
+        {
+          "digit": 1,
+          "count": 0,
+          "observed_pct": 0.0,
+          "expected_zipf_pct": 35.348576237901526,
+          "expected_count": 424.1829148548183,
+          "deviation_pct": -35.348576237901526,
+          "z_score": -25.614597703942632,
+          "flagged": true
+        },
+        {
+          "digit": 2,
+          "count": 0,
+          "observed_pct": 0.0,
+          "expected_zipf_pct": 17.674288118950763,
+          "expected_count": 212.09145742740915,
+          "deviation_pct": -17.674288118950763,
+          "z_score": -16.050694948034952,
+          "flagged": true
+        },
+        {
+          "digit": 3,
+          "count": 17,
+          "observed_pct": 1.4166666666666665,
+          "expected_zipf_pct": 11.782858745967175,
+          "expected_count": 141.3943049516061,
+          "deviation_pct": -10.36619207930051,
+          "z_score": -11.13802142949951,
+          "flagged": true
+        },
+        {
+          "digit": 4,
+          "count": 564,
+          "observed_pct": 47.0,
+          "expected_zipf_pct": 8.837144059475381,
+          "expected_count": 106.04572871370458,
+          "deviation_pct": 38.162855940524615,
+          "z_score": 46.576469132727304,
+          "flagged": true
+        },
+        {
+          "digit": 5,
+          "count": 608,
+          "observed_pct": 50.66666666666667,
+          "expected_zipf_pct": 7.069715247580306,
+          "expected_count": 84.83658297096368,
+          "deviation_pct": 43.596951419086366,
+          "z_score": 58.92059852948862,
+          "flagged": true
+        },
+        {
+          "digit": 6,
+          "count": 11,
+          "observed_pct": 0.9166666666666666,
+          "expected_zipf_pct": 5.891429372983588,
+          "expected_count": 70.69715247580305,
+          "deviation_pct": -4.974762706316921,
+          "z_score": -7.318769449485547,
+          "flagged": true
+        },
+        {
+          "digit": 7,
+          "count": 0,
+          "observed_pct": 0.0,
+          "expected_zipf_pct": 5.049796605414503,
+          "expected_count": 60.59755926497404,
+          "deviation_pct": -5.049796605414503,
+          "z_score": -7.988764454669315,
+          "flagged": true
+        },
+        {
+          "digit": 8,
+          "count": 0,
+          "observed_pct": 0.0,
+          "expected_zipf_pct": 4.418572029737691,
+          "expected_count": 53.02286435685229,
+          "deviation_pct": -4.418572029737691,
+          "z_score": -7.44808861843729,
+          "flagged": true
+        },
+        {
+          "digit": 9,
+          "count": 0,
+          "observed_pct": 0.0,
+          "expected_zipf_pct": 3.9276195819890587,
+          "expected_count": 47.1314349838687,
+          "deviation_pct": -3.9276195819890587,
+          "z_score": -7.004159955327068,
+          "flagged": true
+        }
+      ],
+      "two_digit_summary": {
+        "unique_tokens": 27,
+        "zipf_exponent": 1.3200730046111264,
+        "r_squared": 0.669865719591033,
+        "ks_statistic": 0.20795976355678447,
+        "top_tokens": [
+          [
+            49,
+            109
+          ],
+          [
+            51,
+            104
+          ],
+          [
+            50,
+            104
+          ],
+          [
+            52,
+            103
+          ],
+          [
+            48,
+            98
+          ],
+          [
+            53,
+            95
+          ],
+          [
+            54,
+            82
+          ],
+          [
+            47,
+            73
+          ],
+          [
+            55,
+            65
+          ],
+          [
+            45,
+            62
+          ]
+        ]
+      }
+    }
+  }
+]

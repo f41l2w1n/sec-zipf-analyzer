@@ -1,0 +1,105 @@
+# sec-zipf-analyzer
+
+A **100% deterministic, zero-AI, zero-dependency** Python tool that fetches SEC EDGAR `10-K` and `10-Q` filings in XBRL XML format, extracts all reported numeric facts, tests their distribution against **Zipf's Law**, measures deviation across multiple statistical metrics, renders SVG charts, and raises calibrated alerts for potential accounting anomalies.
+
+## Features
+
+- **Automated SEC EDGAR Fetching**: Accepts any SEC EDGAR XBRL XML URL (e.g., `*_htm.xml`), Inline XBRL `.htm` URL (auto-resolving to `*_htm.xml` when available), or local `.xml` file. Handles SEC-compliant `User-Agent`, gzip compression, and polite rate limiting automatically.
+- **Deterministic XBRL Extraction**: Parses numeric facts (`unitRef` / `contextRef`), extracts DEI filing metadata (entity name, CIK, form type, period end date, ticker), filters out `xsi:nil` and zero values, deduplicates repeated fact tuples, and optionally restricts to monetary currency facts (`--monetary-only`).
+- **Zipf's Law Statistical Engine**:
+  - Leading-digit distribution ($d = 1 \dots 9$) vs theoretical Zipf's Law $P_{\text{Zipf}}(d) = \frac{1/d}{H_9}$ where $H_9 = \sum_{k=1}^9 \frac{1}{k} \approx 2.829$.
+  - Estimated Zipf exponent $s$ via OLS regression on $(\log_{10} r, \log_{10} f_r)$ and log-log $R^2$.
+  - **Mean Absolute Deviation (MAD)**, **Kolmogorov-Smirnov (KS)** max CDF distance, **Total Variation Distance (TVD)**, **Jensen-Shannon Divergence (JSD)**, **Chi-Squared** ($\text{df}=8$) with exact upper-tail $p$-value, **Spearman rank correlation ($\rho$)**, and per-digit $z$-scores.
+  - Secondary **2-significant-digit mantissa (10–99)** rank-frequency Zipf fit to surface artificial round-number clustering.
+- **Calibrated Alerting**: Produces a `0–100` Composite Anomaly Score and classifies filings as `NORMAL`, `WARNING`, or `ALERT` (with `--fail-on-alert` returning exit code `2` for automated pipelines).
+- **Zero External Dependencies**: Uses only the Python 3.10+ standard library — including pure-Python SVG chart generation.
+
+## Quick Start
+
+```bash
+# Run directly with Python 3.10+ (no pip install required)
+python3 -m sec_zipf.cli analyze \
+  "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926_htm.xml" \
+  --chart aapl_zipf.svg \
+  --json-out aapl_report.json \
+  --fail-on-alert
+```
+
+Or install as a CLI command:
+
+```bash
+pip install -e .
+sec-zipf analyze "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926_htm.xml"
+```
+
+### Batch Mode
+
+```bash
+python3 -m sec_zipf.cli batch \
+  --file urls.txt \
+  --chart-dir ./charts \
+  --json-out ./batch_report.json \
+  --fail-on-alert
+```
+
+### SEC User-Agent
+
+SEC EDGAR requires a descriptive `User-Agent` header. You can customize it via `--user-agent "MyApp/1.0 (you@domain.com)"` or the `SEC_USER_AGENT` environment variable.
+
+## Alert Thresholds
+
+Thresholds are empirically calibrated against audited Fortune 500 10-K filings versus synthetic fraud controls (uniform random fabrication and threshold-padded numbers):
+
+| Metric | Ideal (Zipf $s=1$) | `NORMAL` | `WARNING` | `ALERT` |
+|--------|---------------------|----------|-----------|---------|
+| **MAD** (Mean Absolute Deviation) | `0.000` | `< 0.030` | `0.030 – 0.045` | `≥ 0.045` |
+| **KS** (Max CDF Distance) | `0.000` | `< 0.120` | `0.120 – 0.180` | `≥ 0.180` |
+| **Zipf Exponent ($s$)** | `1.000` | `0.65 – 1.35` | `0.50–0.65` or `1.35–1.55` | `< 0.50` or `> 1.55` |
+| **Log-Log $R^2$** | `1.000` | `≥ 0.90` | `0.80 – 0.90` | `< 0.80` |
+| **Spearman Rank $\rho$** | `1.000` | `≥ 0.75` | `0.55 – 0.75` | `< 0.55` |
+| **Composite Anomaly Score** | `0.0` | `< 45.0` | `45.0 – 65.0` | `≥ 65.0` |
+
+Individual digits with $|z| \ge 3.0$ and $|p_d - q_d| \ge 3\%$ are flagged in both the terminal table and SVG chart. All thresholds can be overridden via CLI flags or `AlertThresholds(...)`.
+
+## Benchmark: 6 Public Company 10-K Filings + 2 Fraud Controls
+
+Tested on six live SEC EDGAR 10-K XML filings across Technology, Retail, Banking, Energy, and Healthcare, plus two synthetic fraud controls (`examples/run_benchmark.py`):
+
+| Ticker | Entity | Period End | Facts (N) | Zipf `s` | Log-Log `R²` | MAD | KS | Spearman `ρ` | Score | Status | Chart |
+|--------|--------|------------|----------:|---------:|-------------:|------:|-----:|-------------:|------:|--------|-------|
+| **AAPL** | Apple Inc. | 2026-09-26 | 885 | 0.947 | 0.983 | 0.0141 | 0.0336 | 0.920 | 19.2 | **NORMAL** | [SVG](examples/charts/aapl_10k_zipf.svg) |
+| **MSFT** | MICROSOFT CORPORATION | 2026-06-30 | 1,374 | 0.940 | 0.974 | 0.0144 | 0.0558 | 0.983 | 22.1 | **NORMAL** | [SVG](examples/charts/msft_10k_zipf.svg) |
+| **WMT** | Walmart Inc. | 2026-01-31 | 1,068 | 0.725 | 0.972 | 0.0220 | 0.0969 | 0.983 | 41.6 | **NORMAL** | [SVG](examples/charts/wmt_10k_zipf.svg) |
+| **JPM** | JPMorgan Chase & Co | 2025-12-31 | 6,710 | 0.867 | 0.994 | 0.0104 | 0.0470 | 0.983 | 19.7 | **NORMAL** | [SVG](examples/charts/jpm_10k_zipf.svg) |
+| **XOM** | Exxon Mobil Corporation | 2025-12-31 | 2,269 | 0.930 | 0.981 | 0.0125 | 0.0542 | 0.983 | 20.5 | **NORMAL** | [SVG](examples/charts/xom_10k_zipf.svg) |
+| **JNJ** | Johnson & Johnson | 2025-12-28 | 2,586 | 0.930 | 0.991 | 0.0087 | 0.0391 | 0.983 | 15.1 | **NORMAL** | [SVG](examples/charts/jnj_10k_zipf.svg) |
+| **SYNTH-UNIF** | Synthetic Uniform Random (Fraud Control) | N/A | 1,200 | 0.108 | 0.646 | 0.0706 | 0.3177 | 0.017 | 100.0 | **ALERT** | [SVG](examples/charts/synth-unif_zipf.svg) |
+| **SYNTH-PAD** | Synthetic Threshold-Padded ($450k–$550k Control) | N/A | 1,200 | 3.186 | 0.774 | 0.1817 | 0.6339 | 0.183 | 100.0 | **ALERT** | [SVG](examples/charts/synth-pad_zipf.svg) |
+
+### Example Charts
+
+**Apple Inc. (10-K) — NORMAL (Score 19.2/100):**
+
+![Apple 10-K Zipf Analysis](examples/charts/aapl_10k_zipf.svg)
+
+**Synthetic Threshold-Padded Control — ALERT (Score 100.0/100):**
+
+![Synthetic Fraud Control Zipf Analysis](examples/charts/synth-pad_zipf.svg)
+
+## Running Tests & Reproducing the Benchmark
+
+```bash
+# Run the unit test suite
+python3 -m unittest discover -s tests -v
+
+# Re-run the live 6-company SEC 10-K benchmark
+python3 examples/run_benchmark.py
+```
+
+## Disclaimer
+
+Statistical deviation from Zipf's Law is a forensic screening signal, **not** proof of fraud. Legitimate business structures (such as regulated pricing, fixed contract sizes, or narrow-range disclosures) can cause elevated deviations, and conversely, conformity to Zipf's Law does not guarantee the absence of fraud.
+
+## License
+
+MIT
