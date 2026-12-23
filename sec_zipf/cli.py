@@ -12,6 +12,7 @@ from .edgar import EdgarResolveError, resolve_latest_filing_xml
 from .fetcher import SecFetchError, fetch_sec_xml
 from .parser import XbrlParseError, parse_xbrl_xml
 from .report import build_json_payload, format_json_report, format_terminal_report
+from .russell3000 import run_russell3000_pipeline
 from .sp500 import run_sp500_pipeline
 from .zipf import AlertLevel, AlertThresholds, analyze_zipf
 
@@ -217,6 +218,41 @@ def _cmd_sp500(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_russell3000(args: argparse.Namespace) -> int:
+    thresholds = _build_thresholds(args)
+    tickers = [t.strip() for t in args.tickers.split(",")] if args.tickers else None
+    try:
+        records = run_russell3000_pipeline(
+            output_dir=args.output_dir,
+            form=args.form,
+            urls_only=args.urls_only,
+            limit=args.limit,
+            tickers=tickers,
+            refresh_constituents=args.refresh_russell3000,
+            resume=args.resume,
+            monetary_only=args.monetary_only,
+            deduplicate=not args.no_dedup,
+            charts=args.charts,
+            thresholds=thresholds,
+            user_agent=args.user_agent,
+        )
+    except (EdgarResolveError, SecFetchError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+
+    alerts = [r for r in records if r.get("status") == "ALERT"]
+    warnings = [r for r in records if r.get("status") == "WARNING"]
+    errors = [r for r in records if r.get("error")]
+    print(
+        f"Russell 3000 run complete: {len(records)} processed "
+        f"(ALERT={len(alerts)}, WARNING={len(warnings)}, errors={len(errors)}). "
+        f"Outputs saved to {Path(args.output_dir).resolve()}"
+    )
+    if args.fail_on_alert and alerts:
+        return 2
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="sec-zipf",
@@ -274,6 +310,19 @@ def main(argv: list[str] | None = None) -> int:
     p_sp500.add_argument("--fail-on-alert", action="store_true", help="Exit with code 2 if any filing triggers an ALERT.")
     _add_common_flags(p_sp500)
     p_sp500.set_defaults(func=_cmd_sp500)
+
+    p_r3k = sub.add_parser("russell3000", help="Automate resolving & scanning latest 10-K/10-Q XMLs for the Russell 3000.")
+    p_r3k.add_argument("--output-dir", default="russell3000_output", help="Directory for manifests, reports, and charts.")
+    p_r3k.add_argument("--form", default="10-K", help="SEC form type (default: 10-K; e.g. 10-Q).")
+    p_r3k.add_argument("--urls-only", action="store_true", help="Only resolve & save latest XML URLs without running Zipf analysis.")
+    p_r3k.add_argument("--limit", type=int, default=None, help="Process only the first N Russell 3000 companies (sorted by ETF weight).")
+    p_r3k.add_argument("--tickers", default=None, help="Comma-separated subset of Russell 3000 tickers.")
+    p_r3k.add_argument("--refresh-russell3000", action="store_true", help="Re-download latest VTHR NPORT-P holdings from SEC EDGAR.")
+    p_r3k.add_argument("--resume", action="store_true", help="Resume from existing russell3000_results.json checkpoint in --output-dir.")
+    p_r3k.add_argument("--charts", choices=("flagged", "all", "none"), default="flagged", help="Which filings get SVG charts (default: flagged).")
+    p_r3k.add_argument("--fail-on-alert", action="store_true", help="Exit with code 2 if any filing triggers an ALERT.")
+    _add_common_flags(p_r3k)
+    p_r3k.set_defaults(func=_cmd_russell3000)
 
     args = parser.parse_args(argv)
     return args.func(args)

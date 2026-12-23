@@ -80,6 +80,26 @@ Outputs written to `--output-dir`:
 
 A manual GitHub Actions workflow is also included at `.github/workflows/sp500-scan.yml` so you can trigger scans directly from the GitHub Actions tab and download the generated reports as artifacts.
 
+### Automated Russell 3000 Pipeline (`10-K` and `10-Q`)
+
+Russell 3000 equity constituents are sourced directly from SEC EDGAR's official Form `NPORT-P` XML filing for the Vanguard Russell 3000 ETF (`VTHR`, Series `S000030006`), mapped to official SEC tickers and CIKs via `company_tickers.json`, and bundled in `data/russell3000_constituents.csv` (refreshable live anytime with `--refresh-russell3000`):
+
+```bash
+# Latest 10-K XML URLs only (fast manifest) or full resumable 10-K Zipf scan:
+python3 scripts/scan_russell3000_10k.py --urls-only
+python3 scripts/scan_russell3000_10k.py --resume
+
+# Latest 10-Q XML URLs only or full resumable 10-Q Zipf scan:
+python3 scripts/scan_russell3000_10q.py --urls-only
+python3 scripts/scan_russell3000_10q.py --resume
+
+# Subset by top-N ETF weight or specific tickers:
+python3 scripts/scan_russell3000_10k.py --limit 100
+python3 scripts/scan_russell3000_10q.py --tickers CROX,DUOL,RKLB,SOFI
+```
+
+Outputs are written to `russell3000_10k_output/` and `russell3000_10q_output/` (including `russell3000_10k_urls.{csv,txt}`, `russell3000_10q_urls.{csv,txt}`, ranked `russell3000_summary.{md,csv}`, `russell3000_results.json`, and `charts/`).
+
 ### SEC User-Agent
 
 SEC EDGAR requires a descriptive `User-Agent` header. You can customize it via `--user-agent "MyApp/1.0 (you@domain.com)"` or the `SEC_USER_AGENT` environment variable.
