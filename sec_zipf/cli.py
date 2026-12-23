@@ -8,9 +8,11 @@ import sys
 from pathlib import Path
 
 from .charts import save_zipf_svg
+from .edgar import EdgarResolveError, resolve_latest_filing_xml
 from .fetcher import SecFetchError, fetch_sec_xml
 from .parser import XbrlParseError, parse_xbrl_xml
 from .report import build_json_payload, format_json_report, format_terminal_report
+from .sp500 import run_sp500_pipeline
 from .zipf import AlertLevel, AlertThresholds, analyze_zipf
 
 
@@ -131,6 +133,90 @@ def _cmd_batch(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_resolve(args: argparse.Namespace) -> int:
+    try:
+        resolved = resolve_latest_filing_xml(
+            args.ticker,
+            form=args.form,
+            user_agent=args.user_agent,
+        )
+    except (EdgarResolveError, SecFetchError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+
+    if not args.analyze:
+        if args.format == "json":
+            print(json.dumps(resolved.to_dict(), indent=2))
+        else:
+            print(resolved.xml_url)
+        return 0
+
+    try:
+        doc = fetch_sec_xml(resolved.xml_url, user_agent=args.user_agent)
+        filing = parse_xbrl_xml(
+            doc.content,
+            source=doc.resolved_url,
+            monetary_only=args.monetary_only,
+            deduplicate=not args.no_dedup,
+        )
+        if not filing.ticker:
+            filing.ticker = resolved.ticker
+        thresholds = _build_thresholds(args)
+        report = analyze_zipf(filing.magnitudes, thresholds=thresholds)
+    except (SecFetchError, XbrlParseError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+
+    if args.chart:
+        save_zipf_svg(report, args.chart, filing=filing)
+    if args.json_out:
+        Path(args.json_out).write_text(format_json_report(report, filing), encoding="utf-8")
+
+    if args.format == "json":
+        print(format_json_report(report, filing))
+    else:
+        print(format_terminal_report(report, filing))
+
+    if args.fail_on_alert and report.alert_level == AlertLevel.ALERT:
+        return 2
+    return 0
+
+
+def _cmd_sp500(args: argparse.Namespace) -> int:
+    thresholds = _build_thresholds(args)
+    tickers = [t.strip() for t in args.tickers.split(",")] if args.tickers else None
+    try:
+        records = run_sp500_pipeline(
+            output_dir=args.output_dir,
+            form=args.form,
+            urls_only=args.urls_only,
+            limit=args.limit,
+            tickers=tickers,
+            refresh_sp500=args.refresh_sp500,
+            resume=args.resume,
+            monetary_only=args.monetary_only,
+            deduplicate=not args.no_dedup,
+            charts=args.charts,
+            thresholds=thresholds,
+            user_agent=args.user_agent,
+        )
+    except (EdgarResolveError, SecFetchError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+
+    alerts = [r for r in records if r.get("status") == "ALERT"]
+    warnings = [r for r in records if r.get("status") == "WARNING"]
+    errors = [r for r in records if r.get("error")]
+    print(
+        f"S&P 500 run complete: {len(records)} processed "
+        f"(ALERT={len(alerts)}, WARNING={len(warnings)}, errors={len(errors)}). "
+        f"Outputs saved to {Path(args.output_dir).resolve()}"
+    )
+    if args.fail_on_alert and alerts:
+        return 2
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="sec-zipf",
@@ -164,6 +250,30 @@ def main(argv: list[str] | None = None) -> int:
     )
     _add_common_flags(p_batch)
     p_batch.set_defaults(func=_cmd_batch)
+
+    p_resolve = sub.add_parser("resolve", help="Resolve a ticker or CIK to its latest 10-K/10-Q XBRL XML URL.")
+    p_resolve.add_argument("ticker", help="Stock ticker (e.g. AAPL, BRK.B) or SEC CIK.")
+    p_resolve.add_argument("--form", default="10-K", help="SEC form type (default: 10-K; e.g. 10-Q).")
+    p_resolve.add_argument("--analyze", action="store_true", help="Immediately run Zipf analysis on the resolved XML.")
+    p_resolve.add_argument("--format", choices=("text", "json"), default="text", help="Stdout output format.")
+    p_resolve.add_argument("--json-out", default=None, help="Write full JSON report to this path (with --analyze).")
+    p_resolve.add_argument("--chart", default=None, help="Write SVG chart to this path (with --analyze).")
+    p_resolve.add_argument("--fail-on-alert", action="store_true", help="Exit with code 2 on ALERT (with --analyze).")
+    _add_common_flags(p_resolve)
+    p_resolve.set_defaults(func=_cmd_resolve)
+
+    p_sp500 = sub.add_parser("sp500", help="Automate resolving & scanning latest 10-K XMLs for the S&P 500.")
+    p_sp500.add_argument("--output-dir", default="sp500_output", help="Directory for manifests, reports, and charts.")
+    p_sp500.add_argument("--form", default="10-K", help="SEC form type (default: 10-K).")
+    p_sp500.add_argument("--urls-only", action="store_true", help="Only resolve & save latest 10-K XML URLs without running Zipf analysis.")
+    p_sp500.add_argument("--limit", type=int, default=None, help="Process only the first N S&P 500 companies.")
+    p_sp500.add_argument("--tickers", default=None, help="Comma-separated subset of S&P 500 tickers (e.g. AAPL,MSFT,NVDA).")
+    p_sp500.add_argument("--refresh-sp500", action="store_true", help="Re-download the live S&P 500 constituent list.")
+    p_sp500.add_argument("--resume", action="store_true", help="Resume from existing sp500_results.json checkpoint in --output-dir.")
+    p_sp500.add_argument("--charts", choices=("flagged", "all", "none"), default="flagged", help="Which filings get SVG charts (default: flagged).")
+    p_sp500.add_argument("--fail-on-alert", action="store_true", help="Exit with code 2 if any filing triggers an ALERT.")
+    _add_common_flags(p_sp500)
+    p_sp500.set_defaults(func=_cmd_sp500)
 
     args = parser.parse_args(argv)
     return args.func(args)

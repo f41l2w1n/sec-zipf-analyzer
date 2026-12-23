@@ -1,0 +1,47 @@
+name: S&P 500 SEC 10-K Zipf Scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Number of S&P 500 companies to scan (leave blank for all ~500)"
+        required: false
+        default: "25"
+      urls_only:
+        description: "Only resolve latest 10-K XML URLs without running Zipf analysis"
+        type: boolean
+        required: false
+        default: false
+      form:
+        description: "SEC form type (10-K or 10-Q)"
+        required: false
+        default: "10-K"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run S&P 500 SEC Zipf Scan
+        env:
+          SEC_USER_AGENT: "SecZipfAnalyzer/1.0 (github-actions@users.noreply.github.com)"
+        run: |
+          ARGS="--output-dir sp500_output --form ${{ inputs.form }}"
+          if [ -n "${{ inputs.limit }}" ]; then
+            ARGS="$ARGS --limit ${{ inputs.limit }}"
+          fi
+          if [ "${{ inputs.urls_only }}" = "true" ]; then
+            ARGS="$ARGS --urls-only"
+          fi
+          python3 scripts/scan_sp500.py $ARGS
+
+      - name: Upload Scan Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sp500-zipf-report
+          path: sp500_output/

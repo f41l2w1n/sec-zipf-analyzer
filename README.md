@@ -42,6 +42,39 @@ python3 -m sec_zipf.cli batch \
   --fail-on-alert
 ```
 
+### Resolve Any Ticker to Its Latest 10-K / 10-Q XML
+
+```bash
+# Print the latest 10-K XBRL XML URL for a ticker (supports dot/hyphen dual-class tickers like BRK.B)
+python3 -m sec_zipf.cli resolve BRK.B
+
+# Resolve AND immediately run Zipf analysis
+python3 -m sec_zipf.cli resolve NVDA --analyze --chart nvda_zipf.svg
+```
+
+### Automated S&P 500 Pipeline
+
+A snapshot of all **503 S&P 500 constituents** is bundled in `data/sp500_constituents.csv` (and can be refreshed live anytime with `--refresh-sp500`). The pipeline maps every ticker to its SEC CIK via SEC's official `company_tickers.json`, resolves the latest `10-K` (or `10-Q`) XBRL XML URL from EDGAR, deduplicates dual-class shares (e.g. `GOOG`/`GOOGL`), checkpoints progress for safe `--resume`, and generates ranked CSV/Markdown/JSON reports plus SVG charts for flagged filings:
+
+```bash
+# 1. Only build the manifest of latest 10-K XML URLs for the entire S&P 500:
+python3 scripts/scan_sp500.py --urls-only --output-dir sp500_output
+
+# 2. Full automated S&P 500 10-K Zipf scan (resumable if interrupted):
+python3 scripts/scan_sp500.py --output-dir sp500_output --resume
+
+# 3. Quick run on a subset or specific tickers:
+python3 scripts/scan_sp500.py --tickers NVDA,AMZN,GOOG,GOOGL,BRK.B,META,TSLA --output-dir sp500_sample
+```
+
+Outputs written to `--output-dir`:
+- `sp500_10k_urls.csv` & `sp500_10k_urls.txt` — resolved SEC XBRL XML URLs (`.txt` feeds directly into `sec-zipf batch --file`)
+- `sp500_summary.md` & `sp500_summary.csv` — ranked results sorted by Anomaly Score descending
+- `sp500_results.json` — full structured data and resume checkpoint
+- `charts/` — SVG charts for flagged (`WARNING`/`ALERT`) filings (use `--charts all` for every company)
+
+A manual GitHub Actions workflow is also included at `.github/workflows/sp500-scan.yml` so you can trigger scans directly from the GitHub Actions tab and download the generated reports as artifacts.
+
 ### SEC User-Agent
 
 SEC EDGAR requires a descriptive `User-Agent` header. You can customize it via `--user-agent "MyApp/1.0 (you@domain.com)"` or the `SEC_USER_AGENT` environment variable.

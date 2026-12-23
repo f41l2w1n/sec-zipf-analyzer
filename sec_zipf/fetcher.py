@@ -67,6 +67,16 @@ def _download_bytes(url: str, user_agent: str, timeout: float) -> bytes:
         raise SecFetchError(f"Timed out after {timeout}s fetching {url}") from exc
 
 
+def resolve_user_agent(user_agent: str | None = None) -> str:
+    """Resolve SEC-compliant User-Agent from argument, env var, or default."""
+    return user_agent or os.environ.get("SEC_USER_AGENT") or DEFAULT_USER_AGENT
+
+
+def download_url(url: str, *, user_agent: str | None = None, timeout: float = 30.0) -> bytes:
+    """Download raw bytes from a URL with rate limiting, User-Agent, and gzip support."""
+    return _download_bytes(url, resolve_user_agent(user_agent), timeout)
+
+
 def fetch_sec_xml(
     source: str,
     *,
@@ -82,7 +92,7 @@ def fetch_sec_xml(
     """
     parsed = urllib.parse.urlparse(source)
     if parsed.scheme in ("http", "https"):
-        ua = user_agent or os.environ.get("SEC_USER_AGENT") or DEFAULT_USER_AGENT
+        ua = resolve_user_agent(user_agent)
 
         # Auto-resolve Inline XBRL .htm -> _htm.xml on sec.gov when available.
         if parsed.path.lower().endswith((".htm", ".html")) and "sec.gov" in parsed.netloc.lower():

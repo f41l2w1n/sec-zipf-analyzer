@@ -9,5 +9,7 @@ venv/
 .pytest_cache/
 .coverage
 reports/
+sp500_output/
+sp500_sample/
 *.svg
 !examples/charts/*.svg
